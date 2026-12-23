@@ -1,0 +1,249 @@
+{
+  "n_descriptors": 33,
+  "descriptor_names": [
+    "MolWt",
+    "MolLogP",
+    "MolMR",
+    "TPSA",
+    "NumHDonors",
+    "NumHAcceptors",
+    "NumRotatableBonds",
+    "RingCount",
+    "NumAromaticRings",
+    "NumAliphaticRings",
+    "NumSaturatedRings",
+    "NumAromaticHeterocycles",
+    "FractionCSP3",
+    "HeavyAtomCount",
+    "NumHeteroatoms",
+    "NumValenceElectrons",
+    "NumRadicalElectrons",
+    "NumAmideBonds",
+    "NHOHCount",
+    "NOCount",
+    "MaxPartialCharge",
+    "MinPartialCharge",
+    "MaxAbsPartialCharge",
+    "BalabanJ",
+    "BertzCT",
+    "Chi0",
+    "Chi1",
+    "HallKierAlpha",
+    "Kappa1",
+    "Kappa2",
+    "Kappa3",
+    "LabuteASA",
+    "QED"
+  ],
+  "nan_per_descriptor": {
+    "MolWt": 0,
+    "MolLogP": 0,
+    "MolMR": 0,
+    "TPSA": 0,
+    "NumHDonors": 0,
+    "NumHAcceptors": 0,
+    "NumRotatableBonds": 0,
+    "RingCount": 0,
+    "NumAromaticRings": 0,
+    "NumAliphaticRings": 0,
+    "NumSaturatedRings": 0,
+    "NumAromaticHeterocycles": 0,
+    "FractionCSP3": 0,
+    "HeavyAtomCount": 0,
+    "NumHeteroatoms": 0,
+    "NumValenceElectrons": 0,
+    "NumRadicalElectrons": 0,
+    "NumAmideBonds": 0,
+    "NHOHCount": 0,
+    "NOCount": 0,
+    "MaxPartialCharge": 12,
+    "MinPartialCharge": 12,
+    "MaxAbsPartialCharge": 12,
+    "BalabanJ": 0,
+    "BertzCT": 0,
+    "Chi0": 0,
+    "Chi1": 0,
+    "HallKierAlpha": 0,
+    "Kappa1": 0,
+    "Kappa2": 0,
+    "Kappa3": 0,
+    "LabuteASA": 0,
+    "QED": 0
+  },
+  "ranges": {
+    "MolWt": {
+      "min": 35.452999114990234,
+      "median": 479.58599853515625,
+      "max": 991.6599731445312
+    },
+    "MolLogP": {
+      "min": -2.996000051498413,
+      "median": 4.51924991607666,
+      "max": 13.10789966583252
+    },
+    "MolMR": {
+      "min": 0.0,
+      "median": 130.48291015625,
+      "max": 280.9801025390625
+    },
+    "TPSA": {
+      "min": 0.0,
+      "median": 96.33999633789062,
+      "max": 272.9800109863281
+    },
+    "NumHDonors": {
+      "min": 0.0,
+      "median": 2.0,
+      "max": 10.0
+    },
+    "NumHAcceptors": {
+      "min": 0.0,
+      "median": 7.0,
+      "max": 17.0
+    },
+    "NumRotatableBonds": {
+      "min": 0.0,
+      "median": 7.0,
+      "max": 34.0
+    },
+    "RingCount": {
+      "min": 0.0,
+      "median": 4.0,
+      "max": 12.0
+    },
+    "NumAromaticRings": {
+      "min": 0.0,
+      "median": 4.0,
+      "max": 10.0
+    },
+    "NumAliphaticRings": {
+      "min": 0.0,
+      "median": 1.0,
+      "max": 7.0
+    },
+    "NumSaturatedRings": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 6.0
+    },
+    "NumAromaticHeterocycles": {
+      "min": 0.0,
+      "median": 2.0,
+      "max": 5.0
+    },
+    "FractionCSP3": {
+      "min": 0.0,
+      "median": 0.2380952388048172,
+      "max": 1.0
+    },
+    "HeavyAtomCount": {
+      "min": 1.0,
+      "median": 34.0,
+      "max": 72.0
+    },
+    "NumHeteroatoms": {
+      "min": 1.0,
+      "median": 9.0,
+      "max": 21.0
+    },
+    "NumValenceElectrons": {
+      "min": 8.0,
+      "median": 174.0,
+      "max": 380.0
+    },
+    "NumRadicalElectrons": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 1.0
+    },
+    "NumAmideBonds": {
+      "min": 0.0,
+      "median": 1.0,
+      "max": 7.0
+    },
+    "NHOHCount": {
+      "min": 0.0,
+      "median": 2.0,
+      "max": 10.0
+    },
+    "NOCount": {
+      "min": 0.0,
+      "median": 8.0,
+      "max": 20.0
+    },
+    "MaxPartialCharge": {
+      "min": -1.0,
+      "median": 0.24752363562583923,
+      "max": 0.5726719498634338
+    },
+    "MinPartialCharge": {
+      "min": -1.0,
+      "median": -0.48566773533821106,
+      "max": -0.20512567460536957
+    },
+    "MaxAbsPartialCharge": {
+      "min": 0.20512567460536957,
+      "median": 0.48573607206344604,
+      "max": 1.0
+    },
+    "BalabanJ": {
+      "min": 0.0,
+      "median": 1.5755202770233154,
+      "max": 3.6978766918182373
+    },
+    "BertzCT": {
+      "min": 0.0,
+      "median": 1280.2095947265625,
+      "max": 3353.470458984375
+    },
+    "Chi0": {
+      "min": 0.0,
+      "median": 23.81926155090332,
+      "max": 51.306331634521484
+    },
+    "Chi1": {
+      "min": 0.0,
+      "median": 16.439891815185547,
+      "max": 35.076053619384766
+    },
+    "HallKierAlpha": {
+      "min": -8.079999923706055,
+      "median": -3.6600000858306885,
+      "max": 0.28999999165534973
+    },
+    "Kappa1": {
+      "min": 1.2899999618530273,
+      "median": 22.79454231262207,
+      "max": 53.00132369995117
+    },
+    "Kappa2": {
+      "min": 1.7381205558776855,
+      "median": 9.848281860351562,
+      "max": 30.42631721496582
+    },
+    "Kappa3": {
+      "min": 0.729374885559082,
+      "median": 5.0392303466796875,
+      "max": 20.499662399291992
+    },
+    "LabuteASA": {
+      "min": 13.521571159362793,
+      "median": 199.07666015625,
+      "max": 421.523193359375
+    },
+    "QED": {
+      "min": 0.021700367331504822,
+      "median": 0.37211674451828003,
+      "max": 0.9429128170013428
+    }
+  },
+  "combined_path": "/downloads/Drug_Discovery_ML/data/processed/features_combined.npz",
+  "n_molecules": 10710,
+  "fingerprint_shape": [
+    10710,
+    2048
+  ],
+  "total_features": 2081,
+  "fingerprint_density": 0.03012,
+  "rows_with_any_nan_descriptor": 12
+}
