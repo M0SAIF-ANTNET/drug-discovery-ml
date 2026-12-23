@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.env
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Data
+# The raw extract and the cleaned modelling table are committed: the course
+# deliverable needs the dataset to be present, and both files are small (4.6 MB
+# and 1.6 MB). They are ChEMBL data under CC BY-SA 3.0 - see data/README.md.
+# The featurised matrices are large and fully regenerable, so they stay out.
+data/processed/*.npz
+data/external/*
+!data/**/.gitkeep
+!data/raw/chembl_activity_raw.csv
+!data/processed/chembl_egfr_clean.csv
+
+# Model artifacts - large and regenerable, with one deliberate exception:
+# the selected model is committed so that a fresh clone can run the app
+# without a training step (the demo path).
+models/*.joblib
+models/*.pkl
+models/candidates/*.joblib
+models/*.pt
+!models/best_model_egfr.joblib
+
+# Generated results
+# The report is generated from these JSON files, so they are committed: a reader
+# can check every number in reports/report.md against them. The figures are part
+# of the report as well.
+reports/results/*.npy
+reports/results/ranked_candidates.csv
+reports/figures/*.png
+!reports/figures/eda_*.png
+!reports/figures/model_comparison_bars.png
+!reports/figures/roc_pr_curves_all_models.png
+!reports/figures/roc_curve.png
+!reports/figures/pr_curve.png
+!reports/figures/confusion_matrix.png
+!reports/figures/score_separation.png
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
