@@ -167,11 +167,31 @@ Every number on the Model screen comes from
 that produces the report, so the app cannot display numbers the report lacks.
 
 The selected model is committed on purpose, so a fresh clone can run the app with
-no training step. It was pickled with scikit-learn 1.7.2, RDKit 2026.09 and
-numpy 2.x; on a machine with a very different scikit-learn version, scikit-learn
-prints an `InconsistentVersionWarning` when loading it. If the app refuses to load
-the artifact, either install the same versions or regenerate it with
-`python -m src.training.tune_models && python -m src.evaluation.compare_models`.
+no training step. The artifact is a scikit-learn `Pipeline` — a `SimpleImputer`
+step plus the tuned `RandomForestClassifier` — pickled with scikit-learn 1.7.2,
+RDKit 2026.09 and numpy 2.x. That exact version matters, because the pickle holds
+scikit-learn's own tree objects and the class layout changed after 1.7.2:
+
+* **scikit-learn 1.7.2** (Python 3.12): loads and predicts correctly.
+* **1.8.0 and 1.9.1**: the artifact loads, then the first prediction fails with
+  `AttributeError: 'SimpleImputer' object has no attribute '_fill_dtype'`.
+* **1.10.0**: the artifact does not load at all —
+  `TypeError: __cinit__() takes exactly 4 positional arguments (3 given)`.
+
+So install the version it was built with:
+
+```bash
+pip install "scikit-learn==1.7.2"
+```
+
+To regenerate the artifact instead, tune the candidates first and compare them
+second — `models/candidates/` is empty on a fresh clone, so `compare_models` has
+nothing to compare until `tune_models` has written them:
+
+```bash
+python -m src.training.tune_models
+python -m src.evaluation.compare_models
+```
 
 ## Testing
 
