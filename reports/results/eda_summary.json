@@ -1,0 +1,145 @@
+{
+  "n_compounds": 10710,
+  "n_active": 7987,
+  "n_inactive": 2723,
+  "active_fraction": 0.7458,
+  "pIC50": {
+    "mean": 6.921,
+    "std": 1.335,
+    "median": 7.022,
+    "min": 3.0,
+    "q25": 5.972,
+    "q75": 7.936,
+    "max": 11.0,
+    "threshold": 6.0
+  },
+  "molecular_weight": {
+    "mean": 477.0,
+    "median": 479.6,
+    "min": 35.5,
+    "max": 991.7
+  },
+  "heavy_atoms": {
+    "mean": 33.7,
+    "median": 34.0,
+    "max": 72
+  },
+  "measurements": {
+    "compounds_with_one_measurement": 6565,
+    "compounds_with_more_than_one": 4145,
+    "max_replicates": 262,
+    "median_replicate_std": 0.446,
+    "compounds_with_replicate_std_over_1": 690
+  },
+  "scaffolds": {
+    "n_unique": 3776,
+    "largest_family": 578,
+    "median_family": 1,
+    "singletons": 2474,
+    "fraction_in_top_20_families": 0.176,
+    "top_20": [
+      {
+        "scaffold": "c1ccc(Nc2ncnc3ccccc23)cc1",
+        "n": 578
+      },
+      {
+        "scaffold": "c1ccc(Nc2ccnc(Nc3ccccc3)n2)cc1",
+        "n": 125
+      },
+      {
+        "scaffold": "c1ccc(Nc2nccc(-c3c[nH]c4ccccc34)n2)cc1",
+        "n": 118
+      },
+      {
+        "scaffold": "C1=C(C(Nc2ccc3ncccc3c2)c2cccnc2)NNN1C1CC1",
+        "n": 117
+      },
+      {
+        "scaffold": "c1ccc(Nc2ccnc3ccccc23)cc1",
+        "n": 97
+      },
+      {
+        "scaffold": "c1ccc(CNc2ncnc3[nH]c(-c4ccccc4)cc23)cc1",
+        "n": 94
+      },
+      {
+        "scaffold": "c1ccc(Nc2ncnc3ccncc23)cc1",
+        "n": 93
+      },
+      {
+        "scaffold": "c1ccccc1",
+        "n": 90
+      },
+      {
+        "scaffold": "c1ccc(Nc2ncnc3cnccc23)cc1",
+        "n": 66
+      },
+      {
+        "scaffold": "c1ccc(-c2n[nH]c3ncncc23)cc1",
+        "n": 65
+      },
+      {
+        "scaffold": "c1ccc(Oc2ccnc(Nc3ccc(N4CCNCC4)cc3)n2)cc1",
+        "n": 57
+      },
+      {
+        "scaffold": "O=C1N(c2ccccc2)Cc2cnc(Nc3ccc(N4CCNCC4)cc3)nc2N1C1CCNC1",
+        "n": 48
+      },
+      {
+        "scaffold": "c1ccc(CNc2ncnc3sc(-c4ccccc4)cc23)cc1",
+        "n": 47
+      },
+      {
+        "scaffold": "c1ccc(C2=NNC(c3ccccc3)C2)cc1",
+        "n": 46
+      },
+      {
+        "scaffold": "c1ccc(Nc2ncnc3ccc(OC4CCNCC4)cc23)cc1",
+        "n": 43
+      },
+      {
+        "scaffold": "c1ccc(Nc2ccnc(Nc3ccc(N4CCNCC4)cc3)n2)cc1",
+        "n": 42
+      },
+      {
+        "scaffold": "c1ccc(C2=NN(c3nc(-c4ccccc4)cs3)C(c3ccccc3)C2)cc1",
+        "n": 42
+      },
+      {
+        "scaffold": "C1=C(C(Nc2ccc3ncccc3c2)c2cccc3cnccc23)NNN1C1CC1",
+        "n": 40
+      },
+      {
+        "scaffold": "c1ccc(Nc2ncnc3ccc4c(c23)OCCO4)cc1",
+        "n": 39
+      },
+      {
+        "scaffold": "C1=C(C(Nc2ccc3ncccc3c2)c2cccnc2)NNN1",
+        "n": 38
+      }
+    ]
+  },
+  "class_balance_by_molecular_weight_band": {
+    "0-350": {
+      "n": 1438,
+      "active_fraction": 0.483
+    },
+    "350-450": {
+      "n": 2851,
+      "active_fraction": 0.672
+    },
+    "450-550": {
+      "n": 3627,
+      "active_fraction": 0.797
+    },
+    "550-700": {
+      "n": 2572,
+      "active_fraction": 0.902
+    },
+    "700-2000": {
+      "n": 222,
+      "active_fraction": 0.748
+    }
+  }
+}
