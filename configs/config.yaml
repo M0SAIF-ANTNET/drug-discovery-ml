@@ -1,0 +1,88 @@
+# ---------------------------------------------------------------------------
+# Project configuration
+# ---------------------------------------------------------------------------
+# Everything the pipeline needs to run reproducibly lives here. Change the
+# target or the thresholds in this file rather than editing the source code.
+
+project:
+  name: drug-discovery-ml
+  random_seed: 42
+
+data:
+  # ChEMBL target identifier. CHEMBL203 = human Epidermal Growth Factor
+  # Receptor (EGFR, erbB1). Chosen because it has the largest public body of
+  # homogeneous IC50 measurements, which makes it a realistic academic target.
+  target_chembl_id: CHEMBL203
+  target_name: Epidermal growth factor receptor
+  standard_type: IC50          # IC50 only - never mix with Ki / EC50 / Kd
+  standard_units: nM
+  page_size: 1000
+  # The public ChEMBL API serves 26,600 IC50 records for EGFR (checked live
+  # against https://www.ebi.ac.uk/chembl/api/data/activity.json). null = pull
+  # the complete extract, which is what the committed dataset uses: 26,600 raw
+  # records -> 10,813 unique compounds after cleaning. Set a number for a
+  # smaller quick run (that is what the first 12,000-record pull did).
+  max_records: null
+  raw_path: data/raw/chembl_activity_raw.csv
+  processed_path: data/processed/chembl_egfr_clean.csv
+  features_path: data/processed/morgan_features.npz
+  features_combined_path: data/processed/features_combined.npz
+  min_value_nM: 0.01           # drop physically implausible / unit-error records
+  max_value_nM: 1000000.0
+
+labels:
+  # pIC50 = 9 - log10(IC50[nM]). Active if pIC50 >= 6.0, i.e. IC50 <= 1 uM.
+  # 1 uM is the conventional hit threshold used in most public QSAR work.
+  active_pIC50_threshold: 6.0
+
+cleaning:
+  # Molecular outliers are handled with a domain rule rather than a statistical
+  # one: a screening hit is a small molecule, so >1000 Da or >100 heavy atoms is
+  # not a plausible drug-like compound for this task.
+  drop_molecular_outliers: true
+  max_molecular_weight: 1000.0
+  max_heavy_atoms: 100
+  iqr_k: 1.5                   # used to *report* statistical outliers only
+
+features:
+  fingerprint: morgan
+  radius: 2
+  n_bits: 2048
+  # Physicochemical descriptor block, appended to the fingerprint.
+  descriptors: true
+  descriptor_impute: median
+  descriptor_scale: standard
+
+split:
+  strategy: scaffold           # scaffold | random
+  test_size: 0.2
+  val_size: 0.1
+
+tuning:
+  # GridSearchCV settings shared by every model in the zoo.
+  cv_folds: 5
+  scoring: roc_auc             # refit metric; PR-AUC is scored alongside it
+  n_jobs: -1
+  verbose: 0
+  # SVM / k-NN cost grows quadratically with n, so their grids run on a
+  # stratified subsample of the training split (documented in the report).
+  subsample_models:
+    svm: 4000
+    knn: 4000
+
+model:
+  type: random_forest
+  n_estimators: 500
+  max_depth: null
+  min_samples_leaf: 1
+  class_weight: balanced
+  n_jobs: -1
+
+paths:
+  model_path: models/random_forest_egfr.joblib
+  best_model_path: models/best_model_egfr.joblib
+  metrics_path: reports/results/metrics.json
+  comparison_path: reports/results/model_comparison.json
+  tuning_path: reports/results/tuning_results.json
+  figures_dir: reports/figures
+  ranking_path: reports/results/ranked_candidates.csv
