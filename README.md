@@ -67,6 +67,46 @@ right trade-off for a screening shortlist.
 Full report with the cleaning audit, EDA, grids, best parameters, curves and the
 justification of the choice: [`reports/report.md`](reports/report.md).
 
+## Screenshots
+
+The interface as it runs locally with `streamlit run app/streamlit_app.py`, one
+image per state. Every prediction and metric below is live output from the app,
+read from `reports/results/app_model_summary.json`, not a mock-up.
+
+**Predict, first screen.** One SMILES box, three example molecules and the batch
+panel below it.
+
+![Predict screen](docs/images/app-home.png)
+
+**Single prediction.** Gefitinib, a known EGFR inhibitor, scored at 0.943 and
+called active at the 0.50 threshold, with the structure that was scored.
+
+![Gefitinib prediction](docs/images/app-prediction.png)
+
+**The other verdict.** Aspirin, which does not inhibit EGFR, scored at 0.167 and
+called inactive.
+
+![Aspirin prediction](docs/images/app-prediction-inactive.png)
+
+**Batch input.** A pasted list of six SMILES, one per line, ready to be ranked.
+
+![Batch panel](docs/images/app-batch-input.png)
+
+**Ranked shortlist.** The same six compounds ordered by predicted probability,
+with the active or inactive call for each.
+
+![Ranked shortlist](docs/images/app-ranking.png)
+
+**Model screen.** The selected model, its hyperparameters, the held-out test
+metrics and the ROC and precision-recall curves.
+
+![Model metrics](docs/images/app-model.png)
+
+**Confusion matrix.** The test-set confusion matrix at the 0.50 threshold, with
+precision, recall and the error counts.
+
+![Confusion matrix](docs/images/app-model-details.png)
+
 ## Repository layout
 
 ```
