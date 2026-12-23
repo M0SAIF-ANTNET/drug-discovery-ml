@@ -61,3 +61,6 @@ data/external/*
 models/*.joblib
 models/*.pkl
 models/*.pt
+# ...except the selected model the README promises: a fresh clone has to be able
+# to load it without a training step, so it stays tracked on every branch.
+!models/best_model_egfr.joblib
