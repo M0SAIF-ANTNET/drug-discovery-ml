@@ -1,0 +1,81 @@
+{
+  "raw_records": 26600,
+  "missing_values_per_column": {
+    "molecule_chembl_id": 0,
+    "canonical_smiles": 47,
+    "standard_type": 0,
+    "standard_relation": 1398,
+    "standard_value": 1401,
+    "standard_units": 1259,
+    "pchembl_value": 7222,
+    "target_chembl_id": 0,
+    "target_pref_name": 0,
+    "assay_chembl_id": 0,
+    "document_chembl_id": 0
+  },
+  "after_type_filter": 26600,
+  "after_unit_filter": 25244,
+  "dropped_censored_relations": 5598,
+  "dropped_non_numeric": 3,
+  "dropped_non_positive": 0,
+  "dropped_outside_value_range": 67,
+  "after_value_sanity_filter": 19576,
+  "ic50_log10_iqr": {
+    "q1": 0.9084850188786497,
+    "q3": 2.877414536331316,
+    "lower_bound": -2.0449092573003496,
+    "upper_bound": 5.830808812510316,
+    "records_flagged": 22
+  },
+  "unique_structures_before_desalting": 10813,
+  "invalid_smiles_structures": 0,
+  "after_smiles_validation": 19559,
+  "multicomponent_structures": 193,
+  "records_from_multicomponent_structures": 284,
+  "unique_structures_after_desalting": 10768,
+  "structures_merged_by_desalting": 45,
+  "duplicate_measurement_records_collapsed": 8791,
+  "compounds_with_multiple_measurements": 4188,
+  "measurement_replicates": {
+    "max": 262,
+    "mean": 1.82,
+    "pIC50_std_median": 0.447,
+    "pIC50_std_max": 2.666,
+    "compounds_with_std_over_1_log": 701
+  },
+  "labels": {
+    "definition": "active if pIC50 >= 6.0 (IC50 <= 1000 nM)",
+    "encoding": "label = 1 for active, 0 for inactive (binary, from a continuous pIC50)",
+    "n_active": 8015,
+    "n_inactive": 2753,
+    "active_fraction": 0.7443,
+    "imbalance_ratio_inactive_to_active": 0.343
+  },
+  "molecular_outliers": {
+    "mol_wt_summary": {
+      "count": 10768.0,
+      "mean": 480.33,
+      "std": 120.31,
+      "min": 35.45,
+      "25%": 400.49,
+      "50%": 480.52,
+      "75%": 554.66,
+      "max": 1425.8
+    },
+    "iqr_bounds": {
+      "lower": 169.22,
+      "upper": 785.92,
+      "k": 1.5
+    },
+    "flagged_by_iqr": 163,
+    "flagged_by_iqr_fraction": 0.0151,
+    "rule_applied": "drop molecular weight > 1000.0 Da or > 100 heavy atoms",
+    "dropped_by_domain_rule": 58,
+    "actives_dropped": 28
+  },
+  "final_compounds": 10710,
+  "final_active": 7987,
+  "final_inactive": 2723,
+  "final_active_fraction": 0.7458,
+  "output_path": "/downloads/Drug_Discovery_ML/data/processed/chembl_egfr_clean.csv"
+}
